@@ -1,0 +1,64 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+use App\Rules\PhilippineMobileNumber;
+
+class AuthController extends Controller
+{
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'phone_number' => ['required', 'string', new PhilippineMobileNumber, 'unique:'.User::class],
+            'password' => 'required|string|min:8',
+            'device_name' => 'required|string',
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'phone_number' => $validated['phone_number'],
+            'password' => Hash::make($validated['password']),
+        ]);
+
+        return response()->json([
+            'user' => $user,
+            'token' => $user->createToken($validated['device_name'])->plainTextToken,
+        ], 201);
+    }
+
+    public function login(Request $request)
+    {
+        $validated = $request->validate([
+            'phone_number' => ['required', 'string', new PhilippineMobileNumber],
+            'password' => 'required|string',
+            'device_name' => 'required|string',
+        ]);
+
+        $user = User::where('phone_number', $validated['phone_number'])->first();
+
+        if (!$user || !Hash::check($validated['password'], $user->password)) {
+            throw ValidationException::withMessages([
+                'phone_number' => ['Invalid credentials.'],
+            ]);
+        }
+
+        $user->tokens()->where('name', $validated['device_name'])->delete();
+
+        return response()->json([
+            'user' => $user,
+            'token' => $user->createToken($validated['device_name'])->plainTextToken,
+        ]);
+    }
+
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+        return response()->noContent();
+    }
+}
