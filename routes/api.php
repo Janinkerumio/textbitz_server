@@ -14,6 +14,8 @@ Route::middleware('auth:sanctum')->group( function () {
 
     Route::post('/blasts', [BlastController::class, 'store']);
     Route::post('/blasts/{blast}/recipients', [BlastController::class, 'addRecipients']);
+
+    Route::get('/blast/{blast}/status', [BlastController::class, 'pushToClient']);
 });
 
 Route::post('/register', [AuthController::class, 'register']);
