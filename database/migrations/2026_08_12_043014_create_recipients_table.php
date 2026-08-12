@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('recipients', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('blast_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('blast_id')->constrained('blast')->cascadeOnDelete();
             $table->foreignId('contact_id')->nullable();//->constrained('contacts')->nullOnDelete();
             $table->string('name');
             $table->string('mobile_num');
