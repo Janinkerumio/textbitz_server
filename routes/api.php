@@ -10,10 +10,10 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::middleware('auth:sanctum')->group( function () {
-    Route::get('/logout', [AuthController::class, 'logout']);
+    Route::post('/logout', [AuthController::class, 'logout']);
 
-    Route::post('/blasts', [BlastController::class, 'store']);
-    Route::post('/blasts/{blast}/recipients', [BlastController::class, 'addRecipients']);
+    Route::post('/blasts', [BlastController::class, 'storeBlast']);
+    Route::post('/blasts/{blast}/recipients', [BlastController::class, 'storeRecipients']);
 
     Route::get('/blast/{blast}/status', [BlastController::class, 'pushToClient']);
 });

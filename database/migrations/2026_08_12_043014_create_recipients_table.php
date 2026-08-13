@@ -23,6 +23,7 @@ return new class extends Migration
             $table->timestamps();
             $table->index(['blast_id', 'status']);
             $table->index('mobile_num');
+            $table->unique(['blast_id', 'contact_id']);
             $table->softDeletes();
         });
     }

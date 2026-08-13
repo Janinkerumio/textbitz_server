@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable('user_id', 'template_id', 'title', 'blast', 'status', 'recipients', 'sent_count', 'failed_count' , 'type', 'send_mode', 'slug', 'scheduled_at',  'last_sent_at')]
+#[Fillable('user_id', 'template_id', 'uuid', 'title', 'blast', 'status', 'recipients', 'sent_count', 'failed_count' , 'type', 'send_mode', 'slug', 'scheduled_at',  'last_sent_at')]
 class Blast extends Model
 {
     use SoftDeletes;
@@ -19,6 +19,8 @@ class Blast extends Model
     const STATUS_SENT = 'sent';
     const STATUS_FAILED = 'failed';
     const STATUS_CANCELLED = 'cancelled';
+
+    protected $table = 'blast';
 
     protected function casts(): array
     {
