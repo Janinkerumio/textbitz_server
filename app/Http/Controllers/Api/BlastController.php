@@ -86,6 +86,7 @@ class BlastController extends Controller
                     'contact_id' => $recipient['local_contact_id'],
                     'mobile_num' => $recipient['phone_num'],
                     'name' => $recipient['contact_name'],
+                    'message' => $recipient['message'],
                     'status' => Recipients::STATUS_QUEUED,
                     'created_at' => now(),
                     'updated_at' => now(),

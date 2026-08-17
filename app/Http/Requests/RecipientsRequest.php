@@ -28,7 +28,8 @@ class RecipientsRequest extends FormRequest
             'recipients.*.blast_id' => 'required|integer',
             'recipients.*.local_contact_id' => 'required|integer',
             'recipients.*.phone_num' => ['required', 'string', new PhilippineMobileNumber],
-            'recipients.*.contact_name' => 'required|string|max:180'
+            'recipients.*.contact_name' => 'required|string|max:180',
+            'recipients.*.message' => 'required|string|max:255',
         ];
     }
 }

@@ -2,7 +2,7 @@
 
 namespace App\Services\SMSBlast;
 
-class SMSBlastService
+class SMSBlastService extends SMSGateway
 {
     use SMSBlastRecipients, SMSBlastTextAndString;
 }

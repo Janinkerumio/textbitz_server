@@ -35,4 +35,13 @@ return [
         ],
     ],
 
+    'sms' => [
+        'provider' => env('SMS_PROVIDER'),
+        'api' => env('SMS_API'),
+        'username' => env('SMS_USERNAME'),
+        'sender_id' => env('SMS_SENDER_ID'),
+        'password' => env('SMS_PASSWORD'),
+        'type' => env('SMS_PROVIDER_TYPE', 1)
+    ],
+
 ];
