@@ -8,6 +8,7 @@ use App\Models\Blast;
 use App\Models\Recipients;
 use App\Http\Requests\BlastRequest;
 use App\Http\Requests\RecipientsRequest;
+use App\Jobs\SendBlastJob;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
@@ -101,6 +102,8 @@ class BlastController extends Controller
 
             $blast->update(['recipients' => $blast->recipients()->count()]);
         });
+
+        SendBlastJob::dispatch($blast);
 
         Log::info('Recipient chunk synced', ['blast_id' => $blast->id, 'count' => $recipients->count()]);
 

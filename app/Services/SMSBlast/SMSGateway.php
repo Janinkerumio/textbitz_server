@@ -37,7 +37,7 @@ class SMSGateway
 
     private static function makeUrl(string $u, string $pwd, string $des, string $msg, int $t, string $s_id)
     {
-        $url = config('services.isms.api');
+        $url = config('services.sms.api');
         $url .= "?un=$u&pwd=$pwd&dstno=$des&msg=$msg&type=$t&sendid=$s_id&agreedterm=YES";
 
         return $url;

@@ -31,7 +31,7 @@ class BlastRecipientDeliveryStatusUpdate implements ShouldBroadcast
      */
     public function broadcastOn(): array
     {
-        return [new PrivateChannel("blast.{$this->blast->id}")];
+        return [new PrivateChannel("user.{$this->blast->user_id}")];
     }
 
     public function broadcastAs(): string
@@ -42,21 +42,14 @@ class BlastRecipientDeliveryStatusUpdate implements ShouldBroadcast
     public function broadcastWith(): array
     {
         return [
+            'uuid' => $this->blast->uuid,
             'recipient' => [
                 'id' => $this->recipient->id,
-                'phone_num' => $this->recipient->phone_num,
-                'delivery_status' => $this->recipient->delivery_status,
-                'updated_at' => $this->recipient->updated_at->toIso8601String(),
+                'mobile_num' => $this->recipient->mobile_num,
+                'status' => $this->recipient->status,
+                'sent_at' => $this->recipient?->sent_at ? $this->recipient->sent_at->toIso8601String() : null,
+                'error_message' => $this->recipient->error_message ?? null,
             ],
         ];
     }
-
-    //----------client side
-    // Echo.private(`blast.${blastId}`)
-    //     .listen('BlastStatusUpdated', (e) => {
-    //         // patch overall blast status
-    //     })
-    //     .listen('BlastRecipientUpdated', (e) => {
-    //         // patch just this one recipient row
-    //     })
 }

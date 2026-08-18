@@ -31,7 +31,7 @@ class BlastDeliveryStatusUpdate implements ShouldBroadcast
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel("blast.{$this->blast->id}"),
+            new PrivateChannel("user.{$this->blast->user_id}"),
         ];
     }
 
@@ -43,6 +43,7 @@ class BlastDeliveryStatusUpdate implements ShouldBroadcast
     public function broadcastWith(): array
     {
         return [
+            'uuid' => $this->blast->uuid,
             'status' => $this->status,
         ];
     }
